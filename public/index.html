@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Outlet Analytics dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-area">
+                <div class="logo-icon">📊</div>
+                <h1>Food Outlet <span>Mining</span></h1>
+            </div>
+            <p class="subtitle">Global Analytics & Deep Store Queries</p>
+        </header>
+
+        <!-- Search Bar Component -->
+        <div class="search-section glass-panel full-width">
+            <h3>🔍 Inspect Specific Outlet</h3>
+            <div class="search-flex">
+                <input type="text" id="outletSearch" placeholder="Enter outlet name (e.g. Cafe A)..." class="styled-input">
+                <button id="searchBtn" class="primary-btn sm-btn">
+                    <span class="btn-text" id="searchBtnText">Inspect Store</span>
+                    <span class="loader hidden" id="searchLoader"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- NEW: Outlet Specific Results -->
+        <div id="outletResults" class="dashboard-grid hidden">
+            <!-- Hero Item & Peak Hours -->
+            <div class="kpi-card glass-panel orange-accent">
+                <div class="kpi-icon">🌟</div>
+                <div class="kpi-info">
+                    <h3>Hero Item</h3>
+                    <p id="specHeroName" class="kpi-value">--</p>
+                    <span id="specHeroQty" class="badge">-- sold</span>
+                </div>
+            </div>
+
+            <div class="kpi-card glass-panel green-accent">
+                <div class="kpi-icon">⏳</div>
+                <div class="kpi-info">
+                    <h3>Peak Selling Hour</h3>
+                    <p id="specPeakTime" class="kpi-value">--</p>
+                    <span id="specPeakQty" class="badge">-- sales</span>
+                </div>
+            </div>
+
+            <!-- Combos -->
+            <div class="chart-card glass-panel full-width">
+                <h3>🛍️ Recommended Combos (Local)</h3>
+                <div class="combo-list" id="specComboList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Reviews System -->
+            <div class="review-section glass-panel full-width flex-row">
+                <div class="review-form-area half-width">
+                    <h3>Write a Review</h3>
+                    <div class="review-form">
+                        <select id="reviewRating" class="styled-input">
+                            <option value="5">⭐⭐⭐⭐⭐ (5) Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ (4) Good</option>
+                            <option value="3">⭐⭐⭐ (3) Average</option>
+                            <option value="2">⭐⭐ (2) Poor</option>
+                            <option value="1">⭐ (1) Terrible</option>
+                        </select>
+                        <textarea id="reviewText" rows="4" placeholder="Share your experience..." class="styled-input"></textarea>
+                        <button id="submitReviewBtn" class="primary-btn sm-btn">Submit Review</button>
+                        <p id="reviewSuccess" class="success-msg hidden">Review submitted!</p>
+                    </div>
+                </div>
+
+                <div class="review-list-area half-width">
+                    <h3>Recent Reviews</h3>
+                    <div id="reviewsList" class="reviews-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider">
+
+        <main>
+            <div class="controls-section">
+                <button id="analyzeBtn" class="primary-btn">
+                    <span class="btn-text">Run Global Apriori Analysis</span>
+                    <span class="loader hidden" id="btnLoader"></span>
+                </button>
+            </div>
+
+            <div id="results" class="dashboard-grid hidden">
+                
+                <!-- Bestselling Combos (Apriori) -->
+                <div class="chart-card glass-panel full-width">
+                    <h3>🛒 Top Bestselling Combos (Global)</h3>
+                    <div class="combo-list" id="comboList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Temporal Mining -->
+                <div class="chart-card glass-panel full-width">
+                    <h3>⏳ Peak Items by Time Span</h3>
+                    <div class="time-list" id="timeList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon best-outlet-icon">🏆</div>
+                    <div class="kpi-info">
+                        <h3>Global Best Outlet</h3>
+                        <p id="outletName" class="kpi-value">--</p>
+                        <span id="revenue" class="badge revenue-badge">Revenue: $0</span>
+                    </div>
+                </div>
+
+                <div class="kpi-card glass-panel">
+                    <div class="kpi-icon best-item-icon">🔥</div>
+                    <div class="kpi-info">
+                        <h3>Global Best Item</h3>
+                        <p id="itemName" class="kpi-value">--</p>
+                        <span id="qty" class="badge qty-badge">Quantity: 0</span>
+                    </div>
+                </div>
+
+                <div class="chart-card glass-panel full-width">
+                    <h3>Revenue by Outlet</h3>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card glass-panel full-width">
+                    <h3>Item Competition (Across Outlets)</h3>
+                    <div class="chart-container">
+                        <canvas id="crossOutletChart"></canvas>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

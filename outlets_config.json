@@ -1,0 +1,176 @@
+[
+  {
+    "name": "The Italian Oven",
+    "items": [
+      "Poha",
+      "Coffee",
+      "Vada Pav",
+      "Sandwich",
+      "Chai"
+    ],
+    "peakHoursStart": 10,
+    "peakHoursEnd": 16,
+    "heroItem": "Poha",
+    "bestCombo": [
+      "Poha",
+      "Chai"
+    ]
+  },
+  {
+    "name": "Pizza Bakers",
+    "items": [
+      "Onion Pizza",
+      "Garlic Bread",
+      "Meat Balls",
+      "Corn Pizza",
+      "Coke"
+    ],
+    "peakHoursStart": 17,
+    "peakHoursEnd": 21,
+    "heroItem": "Onion Pizza",
+    "bestCombo": [
+      "Corn Pizza",
+      "Garlic Bread",
+      "Coke"
+    ]
+  },
+  {
+    "name": "South Street Cafe",
+    "items": [
+      "Masala Dosa",
+      "Panner Dosa",
+      "Idli Sambhar",
+      "Plain Dosa",
+      "Lassi"
+    ],
+    "peakHoursStart": 18,
+    "peakHoursEnd": 22,
+    "heroItem": "Masala Dosa",
+    "bestCombo": [
+      "Masala Dosa",
+      "Lassi"
+    ]
+  },
+  {
+    "name": "Chatkara",
+    "items": [
+      "Aloo Pyaaz Paratha",
+      "Aloo Paratha",
+      "Momos",
+      "Panner Momos",
+      "Lassi"
+    ],
+    "peakHoursStart": 19,
+    "peakHoursEnd": 23,
+    "heroItem": "Aloo Pyaaz Paratha",
+    "bestCombo": [
+      "Aloo Pyaaz Paratha",
+      "Lassi"
+    ]
+  },
+  {
+    "name": "Mini Meals",
+    "items": [
+      "Mango Shake",
+      "Oreo Shake",
+      "Lassi",
+      "Banana Shake"
+    ],
+    "peakHoursStart": 19,
+    "peakHoursEnd": 23,
+    "heroItem": "Mango Shake",
+    "bestCombo": [
+      "Mango Shake",
+      "Banana Shake"
+    ]
+  },
+  {
+    "name": "Punjabi Tadka",
+    "items": [
+      "Chole Bhature",
+      "Laccha Paratha",
+      "Pudina Paratha",
+      "Amritsari Kulcha",
+      "Tandoori Chaap",
+      "Lassi"
+    ],
+    "peakHoursStart": 20,
+    "peakHoursEnd": 22,
+    "heroItem": "Chole Bhature",
+    "bestCombo": [
+      "Chole Bhature",
+      "Lassi"
+    ]
+  },
+  {
+    "name": "Zero Degree",
+    "items": [
+      "Vada Pav",
+      "White Sauce Pasta",
+      "Pink Sauce Pasta",
+      "Margerita Pizza",
+      "Cold Coffee",
+      "Large Veg Pizza"
+    ],
+    "peakHoursStart": 13,
+    "peakHoursEnd": 16,
+    "heroItem": "Vada Pav",
+    "bestCombo": [
+      "Cold Coffee",
+      "Large Veg Pizza"
+    ]
+  },
+  {
+    "name": "Nescafe",
+    "items": [
+      "Maggie",
+      "Fries",
+      "Iced Tea",
+      "Espresso",
+      "Hot Coffee",
+      "Panner Kulcha"
+    ],
+    "peakHoursStart": 16,
+    "peakHoursEnd": 20,
+    "heroItem": "Maggie",
+    "bestCombo": [
+      "Maggie",
+      "Iced Tea"
+    ]
+  },
+  {
+    "name": "Tea Tradition",
+    "items": [
+      "Veg Maggie",
+      "Caramel Coffee",
+      "Aloo Tikki Burger",
+      "Cheese Sandwich",
+      "Cold Coffee"
+    ],
+    "peakHoursStart": 19,
+    "peakHoursEnd": 22,
+    "heroItem": "Veg Maggie",
+    "bestCombo": [
+      "Veg Maggie",
+      "Cold Coffee"
+    ]
+  },
+  {
+    "name": "Saras",
+    "items": [
+      "Banana Shake",
+      "Lassi",
+      "Mango Shake",
+      "Fruit Juices",
+      "Fruits",
+      "Chai"
+    ],
+    "peakHoursStart": 10,
+    "peakHoursEnd": 14,
+    "heroItem": "Banana Shake",
+    "bestCombo": [
+      "Banana Shake",
+      "Mango Shake"
+    ]
+  }
+]
