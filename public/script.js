@@ -1,6 +1,7 @@
 let revenueChartInstance = null;
 let itemChartInstance = null;
 let crossOutletChartInstance = null;
+let pieChartInstance = null;
 let currentOutletContext = null;
 
 // GLOBAL ANALYSIS
@@ -256,6 +257,47 @@ function renderCharts(outletSales, itemQuantities, crossOutletData) {
             scales: {
                 y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } },
                 x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+            }
+        }
+    });
+
+    // 3. PIE CHART
+    const ctxPie = document.getElementById('itemPieChart').getContext('2d');
+    if (pieChartInstance) pieChartInstance.destroy();
+
+    const sortedItems = Object.keys(itemQuantities).sort((a, b) => itemQuantities[b] - itemQuantities[a]);
+    const top5Items = sortedItems.slice(0, 5);
+    const top5Data = top5Items.map(it => itemQuantities[it]);
+    
+    const othersItem = sortedItems.slice(5).reduce((sum, item) => sum + itemQuantities[item], 0);
+    if (othersItem > 0) {
+        top5Items.push('Others');
+        top5Data.push(othersItem);
+    }
+
+    pieChartInstance = new Chart(ctxPie, {
+        type: 'pie',
+        data: {
+            labels: top5Items,
+            datasets: [{
+                data: top5Data,
+                backgroundColor: [
+                    'rgba(59, 130, 246, 0.8)', 
+                    'rgba(16, 185, 129, 0.8)', 
+                    'rgba(245, 158, 11, 0.8)', 
+                    'rgba(239, 68, 68, 0.8)', 
+                    'rgba(139, 92, 246, 0.8)', 
+                    'rgba(100, 116, 139, 0.6)'
+                ],
+                borderColor: '#1e293b',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'right', labels: { color: '#f8fafc', font: {family: "'Outfit', sans-serif"} } }
             }
         }
     });
